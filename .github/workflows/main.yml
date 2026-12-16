@@ -1,0 +1,22 @@
+name: Compilar Serato Pro
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: |
+          unzip seratoj.zip -d app
+          cd app
+          if [ ! -f package.json ]; then cd *; fi
+          npm install
+          npm run build
+          cd dist
+          zip -r ../../appmint-listo.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: appmint-listo
+          path: appmint-listo.zip
